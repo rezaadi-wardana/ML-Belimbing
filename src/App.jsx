@@ -71,7 +71,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'edukasi', 'detection', 'institutions'];
+      const sections = ['home', 'edukasi', 'detection', 'institutions', 'pengenalan', 'budidaya', 'penyebaran', 'pertanyaan'];
       // Use a slightly offset scroll position to trigger earlier when scrolling down
       const scrollPosition = window.scrollY + window.innerHeight / 3;
 
@@ -196,7 +196,19 @@ function App() {
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#home" className={`font-semibold pb-1 transition-colors ${activeSection === 'home' ? 'text-lime-950 border-b-2 border-lime-950' : 'text-stone-600 hover:text-lime-950 border-b-2 border-transparent'}`}>Home</a>
-            <a href="#edukasi" className={`font-semibold pb-1 transition-colors ${activeSection === 'edukasi' ? 'text-lime-950 border-b-2 border-lime-950' : 'text-stone-600 hover:text-lime-950 border-b-2 border-transparent'}`}>Edukasi</a>
+            <div className="relative group">
+              <a href="#edukasi" className={`font-semibold pb-1 transition-colors flex items-center gap-1 ${['edukasi', 'pengenalan', 'budidaya', 'penyebaran', 'pertanyaan'].includes(activeSection) ? 'text-lime-950 border-b-2 border-lime-950' : 'text-stone-600 hover:text-lime-950 border-b-2 border-transparent'}`}>
+                Edukasi <span className="material-symbols-outlined text-[18px]">expand_more</span>
+              </a>
+              <div className="absolute left-0 top-full pt-4 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300">
+                <div className="bg-white rounded-xl shadow-xl border border-stone-200 flex flex-col overflow-hidden">
+                  <a href="#pengenalan" className="px-4 py-3 hover:bg-orange-50 text-stone-700 hover:text-amber-800 font-medium transition-colors border-b border-stone-100">Pengenalan</a>
+                  <a href="#budidaya" className="px-4 py-3 hover:bg-orange-50 text-stone-700 hover:text-amber-800 font-medium transition-colors border-b border-stone-100">Budidaya</a>
+                  <a href="#penyebaran" className="px-4 py-3 hover:bg-orange-50 text-stone-700 hover:text-amber-800 font-medium transition-colors border-b border-stone-100">Penyebaran</a>
+                  <a href="#pertanyaan" className="px-4 py-3 hover:bg-orange-50 text-stone-700 hover:text-amber-800 font-medium transition-colors">Pertanyaan</a>
+                </div>
+              </div>
+            </div>
             <a href="#detection" className={`font-semibold pb-1 transition-colors ${activeSection === 'detection' ? 'text-lime-950 border-b-2 border-lime-950' : 'text-stone-600 hover:text-lime-950 border-b-2 border-transparent'}`}>Deteksi ML</a>
             <a href="#institutions" className={`font-semibold pb-1 transition-colors ${activeSection === 'institutions' ? 'text-lime-950 border-b-2 border-lime-950' : 'text-stone-600 hover:text-lime-950 border-b-2 border-transparent'}`}>Mitra</a>
           </div>
@@ -543,6 +555,235 @@ function App() {
             </motion.div>
           </div>
         </div>
+      </section>
+
+      {/* NEW EDUKASI SECTIONS BELOW MITRA */}
+      {/* Pengenalan Section */}
+      <section id="pengenalan" className="w-full bg-orange-50 py-24 px-6 md:px-16">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="flex-1 flex flex-col gap-6"
+          >
+            <h2 className="text-4xl lg:text-5xl font-bold text-amber-800 font-serif leading-tight">
+              Mengenal Belimbing <br className="hidden lg:block"/> Jingga
+            </h2>
+            <p className="text-stone-700 text-lg leading-relaxed">
+              Ikon kebanggaan Kabupaten Jepara. Belimbing Jingga dikenal dengan warna kulitnya yang cerah merona saat matang, tekstur daging buah yang sangat renyah, dan perpaduan rasa manis segar yang premium.
+            </p>
+            <p className="text-stone-700 leading-relaxed">
+              Menjaga kualitas panen bukan hanya tentang nilai ekonomi, tetapi juga merawat warisan botani lokal. Sistem AI ini hadir untuk memastikan setiap pohon dapat tumbuh optimal tanpa ancaman penyakit yang tak terdeteksi.
+            </p>
+            
+            <div className="flex gap-8 mt-6">
+              <div className="pl-4 border-l-4 border-orange-500 flex flex-col justify-center">
+                <div className="text-4xl font-bold text-zinc-900">15+</div>
+                <div className="text-stone-600 font-medium mt-1">Jenis Penyakit Dikenali</div>
+              </div>
+              <div className="pl-4 border-l-4 border-orange-500 flex flex-col justify-center">
+                <div className="text-4xl font-bold text-zinc-900">24/7</div>
+                <div className="text-stone-600 font-medium mt-1">Pemantauan Mandiri</div>
+              </div>
+            </div>
+          </motion.div>
+          
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="flex-1 w-full h-[400px] lg:h-[600px] rounded-3xl overflow-hidden shadow-xl relative"
+          >
+            <img src="https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?q=80&w=800&auto=format&fit=crop" alt="Belimbing" className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-amber-800/10 mix-blend-overlay" />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Budidaya Section */}
+      <section id="budidaya" className="w-full bg-white py-24 px-6 md:px-16">
+        <div className="max-w-7xl mx-auto flex flex-col gap-16">
+          <div className="text-center flex flex-col gap-4 items-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 font-serif">Panduan Budidaya Proaktif</h2>
+            <p className="text-stone-700 text-lg max-w-2xl">Langkah preventif lebih baik dari kuratif. Ikuti praktik cerdas merawat kebun.</p>
+          </div>
+          
+          <div className="flex flex-col gap-6">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-stone-50 p-8 rounded-3xl border border-stone-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-8"
+            >
+              <div className="flex flex-col gap-4">
+                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                  <span className="material-symbols-outlined text-green-700">verified</span>
+                </div>
+                <h3 className="text-2xl font-bold text-zinc-900 font-serif">Menjaga Kualitas Premium</h3>
+                <p className="text-stone-700 leading-relaxed max-w-3xl">Pembungkusan buah sejak dini melindungi dari lalat buah (Bactrocera sp.) dan menjaga mulusnya kulit jingga.</p>
+              </div>
+              <button className="px-6 py-3 rounded-full border-2 border-orange-500 text-orange-600 hover:bg-orange-50 font-semibold transition-colors shrink-0">
+                Unduh Kalender Tanam
+              </button>
+            </motion.div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="bg-orange-50 p-8 rounded-3xl border border-orange-100 flex flex-col gap-4 relative overflow-hidden"
+              >
+                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm z-10">
+                  <span className="material-symbols-outlined text-orange-500">cleaning_services</span>
+                </div>
+                <h3 className="text-2xl font-bold text-zinc-900 font-serif z-10">Sanitasi Kebun</h3>
+                <p className="text-stone-700 z-10">Jaga kebersihan area tajuk bawah dari buah busuk dan daun gugur penular patogen.</p>
+                <div className="absolute top-0 left-0 w-full h-full opacity-10 flex flex-col pointer-events-none">
+                  {/* Subtle background pattern */}
+                </div>
+              </motion.div>
+              
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="bg-amber-800 p-8 rounded-3xl relative overflow-hidden flex flex-col gap-4"
+              >
+                <div className="absolute -top-10 left-1/2 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" />
+                <div className="w-12 h-12 bg-white/20 rounded-full backdrop-blur-sm flex items-center justify-center z-10">
+                  <span className="material-symbols-outlined text-white">thermostat</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white font-serif z-10">Siklus Musiman</h3>
+                <p className="text-white/90 z-10">Waspadai embun tepung saat kemarau dan bercak daun saat musim hujan.</p>
+              </motion.div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Penyebaran Section */}
+      <section id="penyebaran" className="w-full bg-white py-24 px-6 md:px-16">
+        <div className="max-w-7xl mx-auto flex flex-col gap-16">
+          <div className="text-center flex flex-col gap-4 items-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 font-serif">Wilayah Sebaran Belimbing Jingga</h2>
+            <p className="text-stone-700 text-lg max-w-2xl">Mengenal pusat budidaya belimbing premium di Kabupaten Jepara.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <motion.div 
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-col gap-6"
+            >
+              <div className="p-6 bg-orange-50 rounded-2xl border border-orange-500/20 flex gap-4">
+                <div className="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-orange-500">location_on</span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h4 className="text-lg font-bold text-zinc-900 font-serif">Welahan & Sekitarnya</h4>
+                  <p className="text-stone-700 text-sm leading-relaxed">Kondisi tanah aluvial yang subur di daerah ini memberikan nutrisi optimal untuk pertumbuhan buah belimbing dengan cita rasa manis khas.</p>
+                </div>
+              </div>
+              
+              <div className="p-6 bg-white rounded-2xl shadow-sm border border-stone-100 flex gap-4">
+                <div className="w-12 h-12 bg-stone-100 rounded-full flex items-center justify-center shrink-0">
+                  <span className="material-symbols-outlined text-stone-600">moving</span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <h4 className="text-lg font-bold text-zinc-900 font-serif">Area Ekspansi Potensial</h4>
+                  <p className="text-stone-700 text-sm leading-relaxed">Beberapa kecamatan sekitar mulai mengembangkan area tanam baru dengan panduan praktik pertanian cerdas berbantuan AI.</p>
+                </div>
+              </div>
+            </motion.div>
+            
+            <motion.div 
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="w-full h-80 md:h-96 rounded-3xl overflow-hidden relative shadow-lg"
+            >
+              <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1000&auto=format&fit=crop" alt="Peta" className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-end md:justify-center p-8">
+                <h3 className="text-white text-2xl font-bold font-serif mb-2">Kecamatan Welahan</h3>
+                <p className="text-white/90 text-sm max-w-sm">Sentra utama penghasil Belimbing Jingga berkualitas ekspor di Jepara.</p>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pertanyaan Section */}
+      <section id="pertanyaan" className="w-full bg-stone-50 py-24 px-6 md:px-16">
+        <div className="max-w-4xl mx-auto flex flex-col gap-16">
+          <div className="text-center flex flex-col gap-4 items-center">
+            <h2 className="text-3xl md:text-4xl font-bold text-zinc-900 font-serif">Tanya Jawab (FAQ)</h2>
+            <p className="text-stone-700 text-lg">Informasi seputar penggunaan sistem Belimbing AI.</p>
+          </div>
+          
+          <div className="flex flex-col gap-4">
+            <details className="group bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden" open>
+              <summary className="p-6 flex justify-between items-center cursor-pointer list-none font-bold text-zinc-900 text-lg">
+                Bagaimana cara kerja AI dalam mendeteksi penyakit?
+                <span className="material-symbols-outlined text-orange-500 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div className="px-6 pb-6 border-t border-stone-100 pt-4 text-stone-700 leading-relaxed">
+                Sistem kami menggunakan model Machine Learning yang telah dilatih dengan ribuan sampel gambar daun dan buah belimbing. AI menganalisis pola visual seperti bercak, perubahan warna, dan tekstur untuk mencocokkannya dengan database penyakit secara real-time.
+              </div>
+            </details>
+            
+            <details className="group bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+              <summary className="p-6 flex justify-between items-center cursor-pointer list-none font-bold text-zinc-900 text-lg">
+                Bagaimana cara mengambil foto yang baik untuk deteksi?
+                <span className="material-symbols-outlined text-orange-500 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div className="px-6 pb-6 border-t border-stone-100 pt-4 text-stone-700 leading-relaxed">
+                Pastikan foto diambil dalam kondisi cahaya yang cukup terang (sebaiknya siang hari). Fokuskan kamera pada bagian daun atau buah yang menunjukkan gejala penyakit, dan hindari objek yang buram atau tertutup bayangan tebal.
+              </div>
+            </details>
+
+            <details className="group bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden">
+              <summary className="p-6 flex justify-between items-center cursor-pointer list-none font-bold text-zinc-900 text-lg">
+                Bagaimana cara menghubungi Penyuluh Pertanian (PPL)?
+                <span className="material-symbols-outlined text-orange-500 group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <div className="px-6 pb-6 border-t border-stone-100 pt-4 text-stone-700 leading-relaxed">
+                Anda dapat menghubungi Penyuluh Pertanian Lapangan (PPL) setempat melalui Balai Penyuluhan Pertanian kecamatan atau melalui kontak mitra lembaga yang tertera di website ini.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      {/* Call to Action Section */}
+      <section className="w-full bg-orange-500 py-24 px-6 md:px-16 relative overflow-hidden flex justify-center text-center">
+        <div className="absolute -top-40 -left-32 w-96 h-96 bg-white/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-10 -right-20 w-96 h-96 bg-amber-300/30 rounded-full blur-3xl pointer-events-none" />
+        
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="max-w-3xl flex flex-col items-center gap-8 relative z-10"
+        >
+          <h2 className="text-3xl md:text-5xl font-bold text-white font-serif leading-tight">Siap Meningkatkan Hasil Panen Anda?</h2>
+          <p className="text-white/90 text-lg leading-relaxed max-w-xl">Bergabunglah dengan ratusan petani lainnya yang telah memanfaatkan teknologi AI untuk menjaga kualitas Belimbing Jingga Jepara.</p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 mt-4">
+            <button className="px-8 py-4 bg-white text-orange-600 rounded-full font-bold shadow-lg hover:bg-stone-50 transition-colors flex items-center gap-2">
+              <span className="material-symbols-outlined">download</span>
+              Unduh Panduan Budidaya
+            </button>
+            <button className="px-8 py-4 border-2 border-white text-white rounded-full font-bold hover:bg-white/10 transition-colors flex items-center gap-2">
+              <span className="material-symbols-outlined">group</span>
+              Gabung Grup Petani
+            </button>
+          </div>
+        </motion.div>
       </section>
 
       {/* Footer */}
