@@ -200,10 +200,10 @@ function App() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <img src="./logo.png" alt="" className="w-12 h-12" />
-            <span className="text-lime-950 text-xl md:text-2xl font-bold font-serif">
-              BelimbingJingga AI
+          <div className="flex items-center gap-2 md:gap-3">
+            <img src="./logo.png" alt="" className="w-8 h-8 md:w-12 md:h-12" />
+            <span className="text-lime-950 text-lg md:text-2xl font-bold font-serif leading-none">
+              BelimbingJingga <span className="hidden sm:inline">AI</span>
             </span>
           </div>
           <div className="hidden md:flex items-center gap-8">
@@ -266,30 +266,31 @@ function App() {
             </div>
 
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <button
               onClick={() => setLang(lang === "id" ? "en" : "id")}
-              className="flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-amber-800 bg-stone-100 hover:bg-orange-50 px-3 py-1.5 rounded-lg transition-colors border border-stone-200"
+              className="flex items-center gap-1 md:gap-2 text-xs md:text-sm font-semibold text-stone-600 hover:text-amber-800 bg-stone-100 hover:bg-orange-50 px-2 py-1.5 md:px-3 md:py-1.5 rounded-lg transition-colors border border-stone-200"
             >
               {lang === "id" ? (
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900" width="20" height="15" className="rounded-sm shadow-sm border border-stone-200">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900" width="16" height="12" className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200">
                   <rect width="7410" height="3900" fill="#b22234"/>
                   <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" strokeWidth="300"/>
                   <rect width="2964" height="2100" fill="#3c3b6e"/>
                 </svg>
               ) : (
-                <svg viewBox="0 0 3 2" width="20" height="15" className="rounded-sm shadow-sm border border-stone-200">
+                <svg viewBox="0 0 3 2" width="16" height="12" className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200">
                   <rect width="3" height="2" fill="#fff"/>
                   <rect width="3" height="1" fill="#ce1126"/>
                 </svg>
               )}
-              <span>{lang === "id" ? "EN" : "ID"}</span>
+              <span className="hidden sm:inline">{lang === "id" ? "EN" : "ID"}</span>
             </button>
             <a
               href="#detection"
-              className="bg-amber-800 hover:bg-amber-700 text-white px-5 py-2.5 rounded-xl font-semibold transition-all shadow-md"
+              className="bg-amber-800 hover:bg-amber-700 text-white px-3 py-2 md:px-5 md:py-2.5 rounded-lg md:rounded-xl text-xs md:text-base font-semibold transition-all shadow-md"
             >
-              {t.nav.mulai}
+              <span className="hidden sm:inline">{t.nav.mulai}</span>
+              <span className="sm:hidden text-xs">{lang === "id" ? "Mulai ML" : "Start ML"}</span>
             </a>
           </div>
         </div>
@@ -316,27 +317,27 @@ function App() {
           variants={staggerContainer}
         >
           <motion.h1
-            className="text-4xl md:text-5xl lg:text-7xl font-bold text-white font-serif leading-tight mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-white font-serif leading-tight mb-4 md:mb-6"
             variants={fadeIn}
           >
             {t.hero.title1} <br className="hidden md:block" /> {t.hero.title2}
           </motion.h1>
           <motion.p
-            className="text-lg md:text-xl text-gray-200 font-serif max-w-2xl mx-auto leading-relaxed mb-10"
+            className="text-base sm:text-lg md:text-xl text-gray-200 font-serif max-w-2xl mx-auto leading-relaxed mb-8 md:mb-10"
             variants={fadeIn}
           >
             {t.hero.desc}
           </motion.p>
-          <motion.div variants={fadeIn} className="flex justify-center gap-4">
+          <motion.div variants={fadeIn} className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
             <a
               href="#detection"
-              className="bg-amber-800 hover:bg-amber-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-amber-800/50"
+              className="bg-amber-800 hover:bg-amber-700 text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold text-sm md:text-lg transition-all shadow-lg hover:shadow-amber-800/50"
             >
               {t.hero.btn1}
             </a>
             <a
               href="#edukasi"
-              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all"
+              className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold text-sm md:text-lg transition-all"
             >
               {t.hero.btn2}
             </a>
@@ -358,7 +359,7 @@ function App() {
             <span className="text-amber-800 text-sm font-bold uppercase tracking-widest mb-2 block">
               {t.edukasi.subtitle}
             </span>
-            <h2 className="text-3xl md:text-4xl font-bold text-lime-950 font-serif leading-tight">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-lime-950 font-serif leading-tight">
               {t.edukasi.title}
             </h2>
             <p className="mt-4 text-stone-600 font-serif text-lg">
@@ -433,10 +434,10 @@ function App() {
           <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-lime-400/20 rounded-full blur-3xl pointer-events-none"></div>
           
           <span className="material-symbols-outlined text-5xl mb-4 text-lime-400">psychology</span>
-          <h2 className="text-3xl md:text-5xl font-bold font-serif mb-4 relative z-10">
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-serif mb-3 md:mb-4 relative z-10">
             {lang === 'id' ? "Coba Teknologi AI Kami" : "Try Our AI Technology"}
           </h2>
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mb-8 relative z-10">
+          <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mb-6 md:mb-8 relative z-10">
             {lang === 'id' 
               ? "Unggah foto belimbing jingga Anda dan biarkan model Machine Learning kami menganalisis kesehatannya dalam hitungan detik." 
               : "Upload a photo of your orange starfruit and let our Machine Learning model analyze its health in seconds."}
@@ -773,7 +774,7 @@ function App() {
             viewport={{ once: true }}
             className="flex-1 flex flex-col gap-6"
           >
-            <h2 className="text-4xl lg:text-5xl font-bold text-amber-800 font-serif leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-amber-800 font-serif leading-tight">
               {t.pengenalan.title1} <br className="hidden lg:block" />{" "}
               {t.pengenalan.title2}
             </h2>
@@ -818,7 +819,7 @@ function App() {
       <section id="budidaya" className="w-full bg-white py-24 px-6 md:px-16">
         <div className="max-w-7xl mx-auto flex flex-col gap-16">
           <div className="text-center flex flex-col gap-4 items-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-lime-950 font-serif">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-lime-950 font-serif">
               {t.budidaya.title}
             </h2>
             <p className="text-stone-700 text-lg max-w-2xl">
@@ -902,7 +903,7 @@ function App() {
       <section id="penyebaran" className="w-full bg-white py-24 px-6 md:px-16">
         <div className="max-w-7xl mx-auto flex flex-col gap-16">
           <div className="text-center flex flex-col gap-4 items-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-lime-950 font-serif">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-lime-950 font-serif">
               {t.penyebaran.title}
             </h2>
             <p className="text-stone-700 text-lg max-w-2xl">
