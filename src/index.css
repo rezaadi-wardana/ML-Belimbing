@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Liberation+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+@import "tailwindcss";
+
+@theme {
+  --color-orange-500: #f97316;
+  --color-orange-950: #431407;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-lime-900: #365314;
+  --color-lime-950: #1a2e05;
+  --font-serif: "Liberation Serif", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased bg-gray-50 text-gray-900 font-sans;
+  }
+}
