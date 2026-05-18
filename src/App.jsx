@@ -93,7 +93,7 @@ function App() {
     const handleScroll = () => {
       const sections = [
         "home",
-        "edukasi",
+        "warisan",
         "detection",
         "institutions",
         "pengenalan",
@@ -209,14 +209,26 @@ function App() {
           <div className="hidden md:flex items-center gap-8">
             <a
               href="#home"
-              className={`font-semibold pb-1 transition-colors ${activeSection === "home" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
+              className={`font-semibold pb-1 transition-colors ${activeSection === "home" || activeSection === "edukasi-section" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
             >
               {t.nav.home}
             </a>
+            <a
+              href="#detection"
+              className={`font-semibold pb-1 transition-colors ${activeSection === "detection" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
+            >
+              {t.nav.deteksi}
+            </a>
+                        <a
+              href="#institutions"
+              className={`font-semibold pb-1 transition-colors ${activeSection === "institutions" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
+            >
+              {t.nav.mitra}
+            </a>
             <div className="relative group">
               <a
-                href="#edukasi"
-                className={`font-semibold pb-1 transition-colors flex items-center gap-1 ${["edukasi", "pengenalan", "budidaya", "penyebaran", "pertanyaan"].includes(activeSection) ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
+                href="#pengenalan"
+                className={`font-semibold pb-1 transition-colors flex items-center gap-1 ${["pengenalan", "budidaya", "penyebaran", "pertanyaan"].includes(activeSection) ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
               >
                 {t.nav.edukasi}{" "}
                 <span className="material-symbols-outlined text-[18px]">
@@ -252,25 +264,26 @@ function App() {
                 </div>
               </div>
             </div>
-            <a
-              href="#detection"
-              className={`font-semibold pb-1 transition-colors ${activeSection === "detection" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
-            >
-              {t.nav.deteksi}
-            </a>
-            <a
-              href="#institutions"
-              className={`font-semibold pb-1 transition-colors ${activeSection === "institutions" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
-            >
-              {t.nav.mitra}
-            </a>
+
           </div>
           <div className="flex items-center gap-4">
             <button
               onClick={() => setLang(lang === "id" ? "en" : "id")}
-              className="text-sm font-semibold text-stone-600 hover:text-amber-800 bg-stone-100 hover:bg-orange-50 px-3 py-1.5 rounded-lg transition-colors border border-stone-200"
+              className="flex items-center gap-2 text-sm font-semibold text-stone-600 hover:text-amber-800 bg-stone-100 hover:bg-orange-50 px-3 py-1.5 rounded-lg transition-colors border border-stone-200"
             >
-              {lang === "id" ? "EN" : "ID"}
+              {lang === "id" ? (
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900" width="20" height="15" className="rounded-sm shadow-sm border border-stone-200">
+                  <rect width="7410" height="3900" fill="#b22234"/>
+                  <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" strokeWidth="300"/>
+                  <rect width="2964" height="2100" fill="#3c3b6e"/>
+                </svg>
+              ) : (
+                <svg viewBox="0 0 3 2" width="20" height="15" className="rounded-sm shadow-sm border border-stone-200">
+                  <rect width="3" height="2" fill="#fff"/>
+                  <rect width="3" height="1" fill="#ce1126"/>
+                </svg>
+              )}
+              <span>{lang === "id" ? "EN" : "ID"}</span>
             </button>
             <a
               href="#detection"
@@ -334,7 +347,7 @@ function App() {
       {/* Main Content Area */}
       <main className="flex-grow w-full max-w-7xl mx-auto px-6 py-20 flex flex-col gap-24">
         {/* Heritage / Edukasi Section */}
-        <section id="edukasi" className="flex flex-col gap-12">
+        <section id="warisan" className="flex flex-col gap-12">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -406,11 +419,46 @@ function App() {
           </div>
         </section>
 
-        <div className="w-full h-px bg-stone-200/60 my-4"></div>
+        {/* <div className="w-full h-px bg-stone-200/60 my-4"></div> */}
+
+        {/* ML CTA Banner */}
+        <motion.div 
+          id="detection"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="w-full bg-gradient-to-r from-amber-800 to-lime-950 rounded-3xl p-10 md:p-16 flex flex-col items-center text-center text-white shadow-xl relative overflow-hidden scroll-mt-24"
+        >
+          <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-lime-400/20 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <span className="material-symbols-outlined text-5xl mb-4 text-lime-400">psychology</span>
+          <h2 className="text-3xl md:text-5xl font-bold font-serif mb-4 relative z-10">
+            {lang === 'id' ? "Coba Teknologi AI Kami" : "Try Our AI Technology"}
+          </h2>
+          <p className="text-lg md:text-xl text-white/90 max-w-2xl mb-8 relative z-10">
+            {lang === 'id' 
+              ? "Unggah foto belimbing jingga Anda dan biarkan model Machine Learning kami menganalisis kesehatannya dalam hitungan detik." 
+              : "Upload a photo of your orange starfruit and let our Machine Learning model analyze its health in seconds."}
+          </p>
+          <button 
+            onClick={() => {
+              const el = document.getElementById('detection-core');
+              if(el) {
+                const y = el.getBoundingClientRect().top + window.scrollY - 100;
+                window.scrollTo({top: y, behavior: 'smooth'});
+              }
+            }}
+            className="bg-white text-amber-800 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-50 transition-colors shadow-lg flex items-center gap-2 relative z-10"
+          >
+            {lang === 'id' ? "Mulai Analisis Sekarang" : "Start Analysis Now"}
+            <span className="material-symbols-outlined">arrow_downward</span>
+          </button>
+        </motion.div>
 
         {/* Detection Section */}
         <section
-          id="detection"
+          id="detection-core"
           className="grid grid-cols-1 lg:grid-cols-2 gap-12"
         >
           {/* Upload Area */}
@@ -1009,7 +1057,9 @@ function App() {
             </a>
             <a href="https://wa.me/+6285740580184" target="_blank">
               <button className="px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition-colors flex items-center gap-2">
-                <span className="material-symbols-outlined">group</span>
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
                 {t.cta.btn2}
               </button>
             </a>

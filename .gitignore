@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+#file penting
+saved_model.zip
+tfjs_model.zip
