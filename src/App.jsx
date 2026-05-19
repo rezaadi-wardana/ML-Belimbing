@@ -200,12 +200,18 @@ function App() {
       {/* Navbar */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2 md:gap-3">
-            <img src="./logo.png" alt="" className="w-8 h-8 md:w-12 md:h-12" />
-            <span className="text-lime-950 text-lg md:text-2xl font-bold font-serif leading-none">
-              BelimbingJingga <span className="hidden sm:inline">AI</span>
-            </span>
-          </div>
+          <a href="/">
+            <div className="flex items-center gap-2 md:gap-3">
+              <img
+                src="./logo.png"
+                alt=""
+                className="w-8 h-8 md:w-12 md:h-12"
+              />
+              <span className="text-lime-950 text-lg md:text-2xl font-bold font-serif leading-none">
+                BelimbingJingga <span className="hidden sm:inline">AI</span>
+              </span>
+            </div>
+          </a>
           <div className="hidden md:flex items-center gap-8">
             <a
               href="#home"
@@ -219,7 +225,7 @@ function App() {
             >
               {t.nav.deteksi}
             </a>
-                        <a
+            <a
               href="#institutions"
               className={`font-semibold pb-1 transition-colors ${activeSection === "institutions" ? "text-lime-950 border-b-2 border-amber-800" : "text-stone-600 hover:text-amber-800 border-b-2 border-transparent"}`}
             >
@@ -264,7 +270,6 @@ function App() {
                 </div>
               </div>
             </div>
-
           </div>
           <div className="flex items-center gap-2 md:gap-4">
             <button
@@ -272,25 +277,44 @@ function App() {
               className="flex items-center gap-1 md:gap-2 text-xs md:text-sm font-semibold text-stone-600 hover:text-amber-800 bg-stone-100 hover:bg-orange-50 px-2 py-1.5 md:px-3 md:py-1.5 rounded-lg transition-colors border border-stone-200"
             >
               {lang === "id" ? (
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7410 3900" width="16" height="12" className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200">
-                  <rect width="7410" height="3900" fill="#b22234"/>
-                  <path d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0" stroke="#fff" strokeWidth="300"/>
-                  <rect width="2964" height="2100" fill="#3c3b6e"/>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 7410 3900"
+                  width="16"
+                  height="12"
+                  className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200"
+                >
+                  <rect width="7410" height="3900" fill="#b22234" />
+                  <path
+                    d="M0,450H7410m0,600H0m0,600H7410m0,600H0m0,600H7410m0,600H0"
+                    stroke="#fff"
+                    strokeWidth="300"
+                  />
+                  <rect width="2964" height="2100" fill="#3c3b6e" />
                 </svg>
               ) : (
-                <svg viewBox="0 0 3 2" width="16" height="12" className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200">
-                  <rect width="3" height="2" fill="#fff"/>
-                  <rect width="3" height="1" fill="#ce1126"/>
+                <svg
+                  viewBox="0 0 3 2"
+                  width="16"
+                  height="12"
+                  className="md:w-[20px] md:h-[15px] rounded-sm shadow-sm border border-stone-200"
+                >
+                  <rect width="3" height="2" fill="#fff" />
+                  <rect width="3" height="1" fill="#ce1126" />
                 </svg>
               )}
-              <span className="hidden sm:inline">{lang === "id" ? "EN" : "ID"}</span>
+              <span className="hidden sm:inline">
+                {lang === "id" ? "EN" : "ID"}
+              </span>
             </button>
             <a
               href="#detection"
               className="bg-amber-800 hover:bg-amber-700 text-white px-3 py-2 md:px-5 md:py-2.5 rounded-lg md:rounded-xl text-xs md:text-base font-semibold transition-all shadow-md"
             >
               <span className="hidden sm:inline">{t.nav.mulai}</span>
-              <span className="sm:hidden text-xs">{lang === "id" ? "Mulai ML" : "Start ML"}</span>
+              <span className="sm:hidden text-xs">
+                {lang === "id" ? "Mulai ML" : "Start ML"}
+              </span>
             </a>
           </div>
         </div>
@@ -328,7 +352,10 @@ function App() {
           >
             {t.hero.desc}
           </motion.p>
-          <motion.div variants={fadeIn} className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4">
+          <motion.div
+            variants={fadeIn}
+            className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4"
+          >
             <a
               href="#detection"
               className="bg-amber-800 hover:bg-amber-700 text-white px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold text-sm md:text-lg transition-all shadow-lg hover:shadow-amber-800/50"
@@ -423,7 +450,7 @@ function App() {
         {/* <div className="w-full h-px bg-stone-200/60 my-4"></div> */}
 
         {/* ML CTA Banner */}
-        <motion.div 
+        <motion.div
           id="detection"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -432,27 +459,29 @@ function App() {
         >
           <div className="absolute -top-24 -left-24 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
           <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-lime-400/20 rounded-full blur-3xl pointer-events-none"></div>
-          
-          <span className="material-symbols-outlined text-5xl mb-4 text-lime-400">psychology</span>
+
+          <span className="material-symbols-outlined text-5xl mb-4 text-lime-400">
+            psychology
+          </span>
           <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold font-serif mb-3 md:mb-4 relative z-10">
-            {lang === 'id' ? "Coba Teknologi AI Kami" : "Try Our AI Technology"}
+            {lang === "id" ? "Coba Teknologi AI Kami" : "Try Our AI Technology"}
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-white/90 max-w-2xl mb-6 md:mb-8 relative z-10">
-            {lang === 'id' 
-              ? "Unggah foto belimbing jingga Anda dan biarkan model Machine Learning kami menganalisis kesehatannya dalam hitungan detik." 
+            {lang === "id"
+              ? "Unggah foto belimbing jingga Anda dan biarkan model Machine Learning kami menganalisis kesehatannya dalam hitungan detik."
               : "Upload a photo of your orange starfruit and let our Machine Learning model analyze its health in seconds."}
           </p>
-          <button 
+          <button
             onClick={() => {
-              const el = document.getElementById('detection-core');
-              if(el) {
+              const el = document.getElementById("detection-core");
+              if (el) {
                 const y = el.getBoundingClientRect().top + window.scrollY - 100;
-                window.scrollTo({top: y, behavior: 'smooth'});
+                window.scrollTo({ top: y, behavior: "smooth" });
               }
             }}
             className="bg-white text-amber-800 px-8 py-4 rounded-xl font-bold text-lg hover:bg-orange-50 transition-colors shadow-lg flex items-center gap-2 relative z-10"
           >
-            {lang === 'id' ? "Mulai Analisis Sekarang" : "Start Analysis Now"}
+            {lang === "id" ? "Mulai Analisis Sekarang" : "Start Analysis Now"}
             <span className="material-symbols-outlined">arrow_downward</span>
           </button>
         </motion.div>
@@ -1058,8 +1087,13 @@ function App() {
             </a>
             <a href="https://wa.me/+6285740580184" target="_blank">
               <button className="px-8 py-4 border-2 border-white text-white rounded-xl font-bold hover:bg-white/10 transition-colors flex items-center gap-2">
-                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                <svg
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                >
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" />
                 </svg>
                 {t.cta.btn2}
               </button>
